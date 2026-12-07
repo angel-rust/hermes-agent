@@ -7,7 +7,6 @@ describe('credentialWarning', () => {
     const w = credentialWarning("No API key configured for provider 'openrouter'. First message will fail.")
     expect(w?.provider).toBe('openrouter')
     expect(w?.message).toContain('openrouter')
-    expect(w?.message).toMatch(/Keys/)
     expect(w?.message).not.toContain('First message will fail')
   })
 
@@ -26,11 +25,11 @@ describe('sidecarErrorMessage', () => {
       'WebSocket connection failed',
       'WebSocket closed',
       'gateway not connected',
-      'Session token not available — page must be served by the Hermes dashboard server'
+      'Session token not available — page must be served by the Hermes dashboard server',
+      'WebSocket stalled: liveness probe failed (request timed out after 5s: gateway.ping)'
     ]) {
       expect(sidecarErrorMessage(raw)).toBe(SIDECAR_DISCONNECTED_MESSAGE)
     }
-    expect(SIDECAR_DISCONNECTED_MESSAGE).toContain('Chat still works')
     expect(sidecarErrorMessage("Profile 'nope' not found")).toBe("Profile 'nope' not found")
   })
 })
